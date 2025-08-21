@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>MR DOSA</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ffecd2, #fcb69f);
+      color: #333;
+      text-align: center;
+    }
+    header {
+      background: #ff5722;
+      color: white;
+      padding: 20px;
+      font-size: 36px;
+      font-weight: bold;
+      position: relative;
+    }
+    /* Steam animation */
+    .steam {
+      position: absolute;
+      top: 60px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+    }
+    .steam span {
+      width: 10px;
+      height: 40px;
+      background: rgba(255,255,255,0.7);
+      border-radius: 50%;
+      animation: rise 3s infinite;
+    }
+    .steam span:nth-child(2) { animation-delay: 1s; }
+    .steam span:nth-child(3) { animation-delay: 2s; }
+
+    @keyframes rise {
+      0% { transform: translateY(0) scaleX(1); opacity: 1; }
+      50% { transform: translateY(-30px) scaleX(1.2); opacity: 0.5; }
+      100% { transform: translateY(-60px) scaleX(0.8); opacity: 0; }
+    }
+
+    .menu {
+      margin: 40px auto;
+      width: 90%;
+      max-width: 600px;
+      background: white;
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    .menu h2 { margin-bottom: 20px; }
+    .item {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px;
+      border-bottom: 1px solid #eee;
+      font-size: 18px;
+    }
+    .item:last-child { border-bottom: none; }
+    .order-btn {
+      margin-top: 20px;
+      padding: 15px 25px;
+      font-size: 18px;
+      background: #ff5722;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .order-btn:hover {
+      background: #e64a19;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    MR DOSA
+    <div class="steam">
+      <span></span><span></span><span></span>
+    </div>
+  </header>
+
+  <div class="menu">
+    <h2>Menu</h2>
+    <div class="item"><label><input type="checkbox" value="Plain Dosa – ₹60"> Plain Dosa – ₹60</label></div>
+    <div class="item"><label><input type="checkbox" value="Masala Dosa – ₹80"> Masala Dosa – ₹80</label></div>
+    <div class="item"><label><input type="checkbox" value="Cheese Dosa – ₹90"> Cheese Dosa – ₹90</label></div>
+    <div class="item"><label><input type="checkbox" value="Paneer Dosa – ₹120"> Paneer Dosa – ₹120</label></div>
+    <button class="order-btn" onclick="sendOrder()">Order on WhatsApp</button>
+  </div>
+
+  <script>
+    function sendOrder() {
+      let phone = "919016524978"; // WhatsApp number
+      let selected = [];
+      document.querySelectorAll('input[type=checkbox]:checked').forEach(cb => {
+        selected.push(cb.value);
+      });
+
+      if(selected.length === 0){
+        alert("Please select at least one item to order!");
+        return;
+      }
+
+      let message = "Hello MR DOSA, I want to order:\n" + selected.join("\n") + "\n(Table No: ?)";
+      let url = "https://wa.me/" + phone + "?text=" + encodeURIComponent(message);
+
+      // open WhatsApp
+      window.location.href = url;
+    }
+  </script>
+
+</body>
+</html>
